@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nugglt — Learn. Verify. Hire.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B2452;
+    --violet:#4A2D7D;
+    --gold:#C9971C;
+    --sky:#3E97C9;
+    --paper:#FAF9F6;
+    --slate:#5B5F72;
+    --line: rgba(27,36,82,0.12);
+
+    --lms:#C97A1E;
+    --lms-bg:#FBF1E4;
+    --check:#1F6F78;
+    --check-bg:#E7F1F1;
+    --recruit:#3F7A52;
+    --recruit-bg:#EAF3EC;
+
+    --display: 'Fraunces', serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  :focus-visible{outline:2.5px solid var(--sky); outline-offset:3px;}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--slate);
+  }
+
+  h1,h2,h3{font-family:var(--display); font-weight:600; margin:0; color:var(--ink);}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,249,246,0.9);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 32px;
+  }
+  .nav-left{display:flex; align-items:center; gap:12px;}
+  .nav-left img{width:42px; height:42px; border-radius:50%;}
+  .nav-left span{font-family:var(--display); font-weight:600; font-size:19px; letter-spacing:0.01em;}
+  .nav-links{display:flex; gap:30px; font-size:14.5px; font-weight:500;}
+  .nav-links a{text-decoration:none; color:var(--ink); opacity:0.8; transition:opacity .15s;}
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{
+    font-size:14px; font-weight:600; padding:9px 18px; border-radius:100px;
+    background:var(--ink); color:var(--paper); text-decoration:none;
+    border:1px solid var(--ink);
+  }
+  .nav-cta:hover{background:var(--violet); border-color:var(--violet);}
+  .nav-mobile-hide{display:flex;}
+  @media (max-width:760px){
+    .nav-mobile-hide{display:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    padding:100px 0 90px;
+    text-align:center;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(600px 300px at 18% 20%, rgba(62,151,201,0.10), transparent 60%),
+      radial-gradient(600px 320px at 85% 15%, rgba(201,151,30,0.10), transparent 60%),
+      radial-gradient(600px 320px at 50% 100%, rgba(74,45,125,0.08), transparent 60%);
+    z-index:0;
+  }
+  .hero-inner{position:relative; z-index:1;}
+  .hero .eyebrow{margin-bottom:18px;}
+  .hero h1{
+    font-size:clamp(38px, 6vw, 68px);
+    line-height:1.05;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 .learn{color:var(--lms);}
+  .hero h1 .verify{color:var(--check);}
+  .hero h1 .hire{color:var(--recruit);}
+  .hero p.sub{
+    max-width:600px; margin:26px auto 0;
+    font-size:18px; color:var(--slate);
+  }
+  .hero-ctas{
+    margin-top:38px; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;
+  }
+  .btn-primary, .btn-secondary{
+    font-family:var(--body); font-weight:600; font-size:15px;
+    padding:13px 26px; border-radius:100px; text-decoration:none;
+    cursor:pointer; border:1.5px solid transparent; transition:all .15s;
+  }
+  .btn-primary{background:var(--ink); color:var(--paper);}
+  .btn-primary:hover{background:var(--violet);}
+  .btn-secondary{background:transparent; color:var(--ink); border-color:var(--line);}
+  .btn-secondary:hover{border-color:var(--ink);}
+
+  /* signature arc graphic under hero */
+  .arc-wrap{margin-top:64px; position:relative; z-index:1;}
+  .arc-wrap svg{width:100%; height:auto; max-width:900px; margin:0 auto; display:block;}
+  .arc-path{
+    stroke-dasharray:1400;
+    stroke-dashoffset:1400;
+    animation:draw 2.2s ease forwards 0.4s;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  .arc-dot{opacity:0; animation:fadein .6s ease forwards;}
+  .arc-dot.d1{animation-delay:0.5s;}
+  .arc-dot.d2{animation-delay:1.3s;}
+  .arc-dot.d3{animation-delay:2.1s;}
+  @keyframes fadein{ to{opacity:1;} }
+  .arc-label{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .arc-path{animation:none; stroke-dashoffset:0;}
+    .arc-dot{animation:none; opacity:1;}
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:96px 0;}
+  .section-head{max-width:640px; margin:0 auto 56px; text-align:center;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{font-size:clamp(28px,4vw,40px);}
+  .section-head p{color:var(--slate); font-size:16.5px; margin-top:14px;}
+
+  /* ---------- WHO WE ARE ---------- */
+  .who{background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .who-grid{
+    display:grid; grid-template-columns:1.3fr 1fr; gap:64px; align-items:center;
+  }
+  @media (max-width:800px){ .who-grid{grid-template-columns:1fr;} }
+  .who-copy h2{font-size:clamp(26px,3.6vw,34px); margin-bottom:20px;}
+  .who-copy p{color:var(--slate); font-size:16.5px; margin-bottom:16px;}
+  .who-quote{
+    background:var(--paper); border:1px solid var(--line); border-radius:14px;
+    padding:32px; position:relative;
+  }
+  .who-quote p{
+    font-family:var(--display); font-size:21px; font-style:italic; color:var(--ink);
+    line-height:1.5; margin:0 0 16px;
+  }
+  .who-quote span{font-family:var(--mono); font-size:12.5px; color:var(--slate); text-transform:uppercase; letter-spacing:0.08em;}
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:28px; position:relative;
+  }
+  @media (max-width:900px){ .services-grid{grid-template-columns:1fr; max-width:440px; margin:0 auto;} }
+
+  .card{
+    border-radius:18px; padding:34px 28px; background:#fff;
+    border:1px solid var(--line);
+    display:flex; flex-direction:column; gap:14px;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{transform:translateY(-4px); box-shadow:0 16px 40px rgba(27,36,82,0.10);}
+  .card .tag{
+    width:fit-content; font-family:var(--mono); font-size:11.5px; letter-spacing:0.08em;
+    text-transform:uppercase; padding:5px 11px; border-radius:100px;
+  }
+  .card h3{font-size:24px; margin-top:4px;}
+  .card .kicker{font-size:13.5px; font-family:var(--mono); letter-spacing:0.04em; opacity:0.85;}
+  .card p.desc{color:var(--slate); font-size:15px; margin:0; flex-grow:1;}
+  .card .explore{
+    font-weight:600; font-size:14.5px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;
+    background:none; border:none; cursor:pointer; padding:0; font-family:var(--body);
+  }
+  .card .explore svg{width:15px; height:15px; transition:transform .15s;}
+  .card .explore:hover svg{transform:translateX(3px);}
+
+  .card.lms{border-top:4px solid var(--lms);}
+  .card.lms .tag{background:var(--lms-bg); color:var(--lms);}
+  .card.lms .explore{color:var(--lms);}
+
+  .card.check{border-top:4px solid var(--check);}
+  .card.check .tag{background:var(--check-bg); color:var(--check);}
+  .card.check .explore{color:var(--check);}
+
+  .card.recruit{border-top:4px solid var(--recruit);}
+  .card.recruit .tag{background:var(--recruit-bg); color:var(--recruit);}
+  .card.recruit .explore{color:var(--recruit);}
+
+  /* ---------- WHY CHOOSE US ---------- */
+  .why{background:var(--ink); color:var(--paper);}
+  .why .section-head h2{color:var(--paper);}
+  .why .section-head p{color:rgba(250,249,246,0.7);}
+  .why-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:28px;}
+  @media (max-width:900px){ .why-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .why-grid{grid-template-columns:1fr;} }
+  .why-item{
+    background:rgba(250,249,246,0.05);
+    border:1px solid rgba(250,249,246,0.14);
+    border-radius:16px; padding:26px 22px;
+  }
+  .why-item .num{font-family:var(--mono); font-size:12.5px; color:var(--gold); letter-spacing:0.08em;}
+  .why-item h3{color:var(--paper); font-size:18.5px; margin:12px 0 10px;}
+  .why-item p{color:rgba(250,249,246,0.68); font-size:14.5px; margin:0;}
+
+  /* ---------- CLIENT LOGOS ---------- */
+  .clients{background:#fff; border-top:1px solid var(--line);}
+  .clients .section-head{margin-bottom:40px;}
+  .logo-strip{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:20px;
+  }
+  .logo-slot{
+    width:150px; height:64px; border-radius:10px;
+    background:repeating-linear-gradient(45deg, #F0EFEA, #F0EFEA 8px, #E8E7E1 8px, #E8E7E1 16px);
+    border:1px dashed var(--line);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono); font-size:11px; color:var(--slate); letter-spacing:0.05em;
+    text-transform:uppercase;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink); color:rgba(250,249,246,0.75); padding:56px 0 28px;}
+  .footer-top{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:40px; flex-wrap:wrap;
+    padding-bottom:36px; border-bottom:1px solid rgba(250,249,246,0.14);
+  }
+  .footer-brand{display:flex; align-items:center; gap:12px;}
+  .footer-brand img{width:38px; height:38px; border-radius:50%;}
+  .footer-brand span{font-family:var(--display); font-weight:600; font-size:18px; color:var(--paper);}
+  .footer-cols{display:flex; gap:56px; flex-wrap:wrap;}
+  .footer-col h4{
+    font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:0.08em;
+    color:rgba(250,249,246,0.5); margin:0 0 14px;
+  }
+  .footer-col a{display:block; font-size:14.5px; text-decoration:none; color:rgba(250,249,246,0.85); margin-bottom:10px;}
+  .footer-col a:hover{color:var(--gold);}
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center; padding-top:24px; flex-wrap:wrap; gap:12px;
+    font-size:13px; color:rgba(250,249,246,0.5);
+  }
+
+  /* ---------- MODAL ---------- */
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(27,36,82,0.55);
+    display:none; align-items:center; justify-content:center; z-index:100; padding:20px;
+  }
+  .modal-backdrop.open{display:flex;}
+  .modal{
+    background:#fff; border-radius:18px; max-width:420px; width:100%;
+    padding:34px 30px; position:relative; text-align:center;
+    box-shadow:0 30px 60px rgba(27,36,82,0.25);
+  }
+  .modal .modal-tag{
+    width:fit-content; margin:0 auto 16px; font-family:var(--mono); font-size:11.5px;
+    letter-spacing:0.08em; text-transform:uppercase; padding:5px 12px; border-radius:100px;
+  }
+  .modal h3{font-size:23px; margin-bottom:10px;}
+  .modal p{color:var(--slate); font-size:14.5px; margin-bottom:22px;}
+  .modal-close{
+    position:absolute; top:16px; right:18px; background:none; border:none; cursor:pointer;
+    font-size:20px; color:var(--slate); line-height:1;
+  }
+  .modal form{display:flex; gap:8px; flex-wrap:wrap;}
+  .modal input[type=email]{
+    flex:1; min-width:180px; padding:11px 14px; border-radius:100px; border:1.5px solid var(--line);
+    font-family:var(--body); font-size:14px;
+  }
+  .modal input[type=email]:focus{border-color:var(--ink);}
+  .modal button.submit{
+    padding:11px 20px; border-radius:100px; border:none; background:var(--ink); color:#fff;
+    font-weight:600; font-size:14px; cursor:pointer;
+  }
+  .modal button.submit:hover{background:var(--violet);}
+  .modal .success{display:none; font-size:14.5px; color:var(--recruit); font-weight:600; margin-top:14px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="nav-left">
+      <img src="nugglt-logo.jpg" alt="Nugglt logo">
+      <span>Nugglt</span>
+    </div>
+    <nav class="nav-links nav-mobile-hide">
+      <a href="#who">Who We Are</a>
+      <a href="#services">Services</a>
+      <a href="#why">Why Nugglt</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="nav-cta">Book a Demo</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">The Talent Trust Stack</p>
+    <h1><span class="learn">Learn.</span> <span class="verify">Verify.</span> <span class="hire">Hire.</span></h1>
+    <p class="sub">Nugglt is the only platform that helps people learn the skills, prove they're trustworthy, and get hired — end to end, under one roof.</p>
+    <div class="hero-ctas">
+      <a href="#services" class="btn-primary">Explore our platforms</a>
+      <a href="#contact" class="btn-secondary">Book a demo</a>
+    </div>
+
+    <div class="arc-wrap">
+      <svg viewBox="0 0 900 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="arc-path" d="M60 170 C 260 170, 260 40, 450 40 C 640 40, 640 170, 840 170"
+              stroke="url(#arcGradient)" stroke-width="3" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="arcGradient" x1="0" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#C97A1E"/>
+            <stop offset="0.5" stop-color="#1F6F78"/>
+            <stop offset="1" stop-color="#3F7A52"/>
+          </linearGradient>
+        </defs>
+        <circle class="arc-dot d1" cx="60" cy="170" r="7" fill="#C97A1E"/>
+        <circle class="arc-dot d2" cx="450" cy="40" r="7" fill="#1F6F78"/>
+        <circle class="arc-dot d3" cx="840" cy="170" r="7" fill="#3F7A52"/>
+        <text class="arc-label" x="60" y="200" text-anchor="middle" fill="#C97A1E">LEARN</text>
+        <text class="arc-label" x="450" y="24" text-anchor="middle" fill="#1F6F78">VERIFY</text>
+        <text class="arc-label" x="840" y="200" text-anchor="middle" fill="#3F7A52">HIRE</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="who" id="who">
+  <div class="wrap who-grid">
+    <div class="who-copy">
+      <p class="eyebrow" style="margin-bottom:14px;">Who We Are</p>
+      <h2>Hiring shouldn't need three vendors and three logins.</h2>
+      <p>Nugglt was built on a simple idea: the journey from "learning a skill" to "landing the job" is one continuous story — not three disconnected ones. Most companies stitch together a prep tool, a background-check vendor, and a recruiting system that don't talk to each other.</p>
+      <p>We build all three ourselves, so trust and progress follow the candidate the whole way through — from their first practice interview to their first day on the job.</p>
+    </div>
+    <div class="who-quote">
+      <p>"One platform. One dashboard. One trusted pipeline — from the first lesson to the offer letter."</p>
+      <span>— The Nugglt Vision</span>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Our Services</p>
+      <h2>Three platforms. One pipeline.</h2>
+      <p>Each product stands on its own — together, they cover the entire hiring journey.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="card lms">
+        <span class="tag">Learn</span>
+        <h3>Nugglt LMS</h3>
+        <p class="kicker">Upskill · Train · Ace</p>
+        <p class="desc">Interview prep and career learning — system design, coding, behavioral, and ML system design tracks built by people who've sat on both sides of the table.</p>
+        <button class="explore" data-modal="lms">Explore Nugglt LMS
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <div class="card check">
+        <span class="tag">Verify</span>
+        <h3>Nugglt Check</h3>
+        <p class="kicker">Verified · Fast · Trusted</p>
+        <p class="desc">Background checks and identity verification built for speed — criminal, employment, credit, and global screening without cutting corners on compliance.</p>
+        <button class="explore" data-modal="check">Explore Nugglt Check
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <div class="card recruit">
+        <span class="tag">Hire</span>
+        <h3>Nugglt Recruit</h3>
+        <p class="kicker">Source · Screen · Staff</p>
+        <p class="desc">An ATS and vendor management system to post jobs, manage staffing partners, and track candidates — all from one recruiting workspace.</p>
+        <button class="explore" data-modal="recruit">Explore Nugglt Recruit
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow" style="color:rgba(250,249,246,0.6);">Why Choose Us</p>
+      <h2>Built to work as one system, not three products</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <p class="num">01</p>
+        <h3>One login, one dashboard</h3>
+        <p>Move between learning, verification, and recruiting without re-entering data or juggling accounts.</p>
+      </div>
+      <div class="why-item">
+        <p class="num">02</p>
+        <h3>A verified talent pipeline</h3>
+        <p>Skills proven in Nugglt LMS and identity confirmed in Nugglt Check carry straight into Nugglt Recruit.</p>
+      </div>
+      <div class="why-item">
+        <p class="num">03</p>
+        <h3>Built by both sides of the table</h3>
+        <p>Our content and workflows come from people who've interviewed, screened, and hired at scale.</p>
+      </div>
+      <div class="why-item">
+        <p class="num">04</p>
+        <h3>Compliant at every step</h3>
+        <p>Screening and data handling designed around real compliance requirements, not an afterthought.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="clients">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Trusted By</p>
+      <h2>Teams building their hiring pipeline with Nugglt</h2>
+    </div>
+    <div class="logo-strip">
+      <div class="logo-slot">Your Logo</div>
+      <div class="logo-slot">Your Logo</div>
+      <div class="logo-slot">Your Logo</div>
+      <div class="logo-slot">Your Logo</div>
+      <div class="logo-slot">Your Logo</div>
+      <div class="logo-slot">Your Logo</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="nugglt-logo.jpg" alt="Nugglt logo">
+        <span>Nugglt</span>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Platforms</h4>
+          <a href="#services" data-modal="lms">Nugglt LMS</a>
+          <a href="#services" data-modal="check">Nugglt Check</a>
+          <a href="#services" data-modal="recruit">Nugglt Recruit</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#who">About Us</a>
+          <a href="#why">Why Nugglt</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Security</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Nugglt. All rights reserved.</span>
+      <span>Learn · Verify · Hire</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <span class="modal-tag" id="modalTag"></span>
+    <h3 id="modalTitle"></h3>
+    <p id="modalDesc"></p>
+    <form id="modalForm">
+      <input type="email" placeholder="you@company.com" required>
+      <button type="submit" class="submit">Notify me</button>
+    </form>
+    <p class="success" id="modalSuccess">You're on the list — we'll email you at launch.</p>
+  </div>
+</div>
+
+<script>
+  const data = {
+    lms: {tag:"Nugglt LMS", tagColor:"var(--lms)", tagBg:"var(--lms-bg)", title:"🚀 Nugglt LMS is launching soon", desc:"Interview prep, guided practice, and career learning tracks — coming soon. Be first to know when it's live."},
+    check: {tag:"Nugglt Check", tagColor:"var(--check)", tagBg:"var(--check-bg)", title:"🚀 Nugglt Check is launching soon", desc:"Fast, compliant background checks and identity verification — coming soon. Be first to know when it's live."},
+    recruit: {tag:"Nugglt Recruit", tagColor:"var(--recruit)", tagBg:"var(--recruit-bg)", title:"🚀 Nugglt Recruit is launching soon", desc:"An ATS and vendor management system for your whole hiring pipeline — coming soon. Be first to know when it's live."}
+  };
+
+  const backdrop = document.getElementById('modalBackdrop');
+  const modalTag = document.getElementById('modalTag');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalForm = document.getElementById('modalForm');
+  const modalSuccess = document.getElementById('modalSuccess');
+
+  document.querySelectorAll('[data-modal]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      const key = el.getAttribute('data-modal');
+      const d = data[key];
+      modalTag.textContent = d.tag;
+      modalTag.style.color = d.tagColor;
+      modalTag.style.background = d.tagBg;
+      modalTitle.textContent = d.title;
+      modalDesc.textContent = d.desc;
+      modalForm.style.display = 'flex';
+      modalSuccess.style.display = 'none';
+      backdrop.classList.add('open');
+    });
+  });
+
+  document.getElementById('modalClose').addEventListener('click', () => backdrop.classList.remove('open'));
+  backdrop.addEventListener('click', (e) => { if(e.target === backdrop) backdrop.classList.remove('open'); });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') backdrop.classList.remove('open'); });
+
+  modalForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    modalForm.style.display = 'none';
+    modalSuccess.style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
